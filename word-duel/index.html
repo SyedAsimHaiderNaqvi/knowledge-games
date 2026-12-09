@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word Duel</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="toast" id="toast"></div>
+
+<section id="setup">
+ <div class="card">
+  <p class="mute">Revision and fun word battle</p>
+  <h1>Word Duel</h1>
+  <p>Crack the hidden 5-letter word in 6 tries. Fewer guesses means more points. Every round starts with a free starter word from the same topic, so your first real guess already has clues. Play against the CPU, alone or as a team, or go head-to-head with another team.</p>
+  <b>Mode</b>
+  <div class="seg" id="s-mode"></div>
+  <b>Subject</b>
+  <div class="seg" id="s-subj"></div>
+  <div id="lvlw"><b>CPU level</b><div class="seg" id="s-lvl"></div></div>
+  <label for="n1"><b id="l1">Your team name</b></label>
+  <input id="n1" maxlength="20" placeholder="e.g. The Brainiacs" autocomplete="off">
+  <div id="n2w"><label for="n2"><b>Team B name</b></label><input id="n2" maxlength="20" placeholder="e.g. Quiz Queens" autocomplete="off"></div>
+  <button class="btn" id="go">Start 5 rounds</button>
+ </div>
+ <p class="mute">Team play: gather around one screen, talk it out, and let one person type. Fresh words from the internet are mixed in when you’re online.</p>
+</section>
+
+<section id="pass" hidden>
+ <div class="card c"><div style="font-size:3rem">📲</div><h2 id="pt"></h2><p class="mute" id="pc"></p><button class="btn" id="ps">I’m ready</button></div>
+</section>
+
+<section id="play" hidden>
+ <div class="sc" id="sc"></div>
+ <h3 class="c" id="hd"></h3>
+ <p class="mute c" id="stl" style="margin:6px 0 0"></p><div class="row" id="stb" style="margin-top:6px"></div>
+ <div class="board" id="board"></div>
+ <div class="hint" id="hint" hidden></div>
+ <button class="btn ghost" id="hb" style="padding:8px 16px;margin-bottom:6px">💡 Reveal clue (costs 20 points)</button>
+ <div class="kb" id="kb"></div>
+</section>
+
+<section id="res" hidden>
+ <div class="card"><h2 class="c" id="rh"></h2><div class="two" id="rs"></div><div id="rw"></div></div>
+ <button class="btn" id="rn"></button>
+</section>
+
+<section id="end" hidden>
+ <div class="card c"><div style="font-size:3rem" id="ee"></div><h1 id="et"></h1><p id="ex"></p><div class="two" id="es"></div></div>
+ <div class="card"><h3>Words you met</h3><ul id="el"></ul></div>
+ <button class="btn" id="again">Play again</button>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

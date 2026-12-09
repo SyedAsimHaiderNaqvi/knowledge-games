@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swipe: Fact or Cap</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="pen" id="pen">−3s</div>
+
+<section id="setup">
+ <div class="card">
+  <p class="mute">Revision + fun · 60 seconds · one swipe at a time</p>
+  <h1>Fact or Cap?</h1>
+  <p>Is it true or total nonsense? Swipe right for <b>Fact</b>, left for <b>Cap</b>. Chain correct answers to power up your multiplier. A wrong swipe costs 3 seconds.</p>
+  <b>Mode</b><div class="seg" id="s-mode"></div>
+  <b>Subject</b><div class="seg" id="s-subj"></div>
+  <div id="lvlw"><b>CPU level</b><div class="seg" id="s-lvl"></div></div>
+  <label for="n1"><b id="l1">Your team name</b></label>
+  <input id="n1" maxlength="20" placeholder="e.g. The Know-It-Alls" autocomplete="off">
+  <div id="n2w"><label for="n2"><b>Team B name</b></label><input id="n2" maxlength="20" placeholder="e.g. Cap Catchers" autocomplete="off"></div>
+  <button class="btn" id="go">Let’s swipe</button>
+ </div>
+ <p class="mute">Solo, team on one screen, or two teams taking turns. Fresh questions from the internet are mixed in when you’re online.</p>
+</section>
+
+<section id="pass" hidden>
+ <div class="card c"><div style="font-size:3rem">📲</div><h2 id="pt"></h2><p class="mute">60 seconds on the clock. Same deck, new cards.</p><button class="btn" id="ps">Start</button></div>
+</section>
+
+<section id="play" hidden>
+ <div class="hud"><div><small id="who"></small><b id="sc">0</b></div><div class="mult" id="mu">x1</div><div style="text-align:right"><small>time</small><b id="tm">60</b></div></div>
+ <div class="bar"><i id="tb"></i></div>
+ <div class="stage"><div class="back"></div>
+  <div class="sw" id="cd"><span class="tag" id="ct"></span><p id="cs"></p><div class="ov l">CAP</div><div class="ov r">FACT</div></div>
+ </div>
+ <div class="fb" id="fb">Swipe the card, tap a button, or use the ← → keys.</div>
+ <div class="btns"><button class="b cap" id="bc">✖ Cap</button><button class="b fact" id="bf">✔ Fact</button></div>
+</section>
+
+<section id="res" hidden>
+ <div class="card c"><h1 id="rh"></h1><p id="rx" class="mute"></p><div class="two" id="rs"></div><p id="rb" class="mute"></p></div>
+ <div class="card" id="rv"><h3>Quick review of what tripped you up</h3><ul id="rl"></ul></div>
+ <button class="btn" id="again">One more try</button>
+ <button class="btn ghost" id="chg">Change settings</button>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

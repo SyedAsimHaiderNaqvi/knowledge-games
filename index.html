@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9ff">
+  <title>Pick a Game</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #faf9ff;
+      --surface: #ffffff;
+      --ink: #27233a;
+      --muted: #777287;
+      --accent: #7a56f0;
+      --accent-soft: #f1edff;
+      --border: #e8e2ff;
+      --shadow: 0 14px 36px rgba(67, 48, 130, .09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 56px 20px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(122, 86, 240, .08), transparent 34%),
+        radial-gradient(ellipse at 88% 85%, rgba(122, 86, 240, .06), transparent 32%),
+        var(--page);
+      color: var(--ink);
+      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .shell {
+      width: min(100%, 460px);
+      position: relative;
+    }
+
+    .panel {
+      padding: 38px 30px 30px;
+      background: rgba(255, 255, 255, .88);
+      border: 1px solid rgba(232, 226, 255, .95);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 14px;
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 86, 240, .12);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 8vw, 38px);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      font-weight: 850;
+    }
+
+    .intro {
+      max-width: 290px;
+      margin: 12px auto 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .game-list {
+      display: grid;
+      gap: 13px;
+      text-align: left;
+    }
+
+    .game-link {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 13px 15px;
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      background: var(--surface);
+      color: inherit;
+      text-decoration: none;
+      box-shadow: 0 4px 0 rgba(122, 86, 240, .09);
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .game-link:hover {
+      transform: translateY(-3px);
+      background: #fdfcff;
+      box-shadow: 0 9px 18px rgba(122, 86, 240, .14);
+    }
+
+    .game-link:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 0 rgba(122, 86, 240, .1);
+    }
+
+    .game-link:focus-visible {
+      outline: 3px solid rgba(122, 86, 240, .28);
+      outline-offset: 4px;
+    }
+
+    .game-icon {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      font-size: 23px;
+    }
+
+    .game-copy {
+      min-width: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .game-name {
+      font-size: 16px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .game-hint {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .arrow {
+      margin-left: auto;
+      color: var(--accent);
+      font-size: 23px;
+      font-weight: 700;
+      transition: transform .18s ease;
+    }
+
+    .game-link:hover .arrow { transform: translateX(4px); }
+
+    .footer {
+      margin: 23px 0 0;
+      color: #9994a8;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    @media (max-width: 420px) {
+      body { padding: 24px 15px; }
+      .panel { padding: 32px 20px 24px; border-radius: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="panel" aria-labelledby="page-title">
+      <p class="eyebrow">Choose your challenge</p>
+      <h1 id="page-title">Pick a game</h1>
+      <p class="intro">A quick challenge, a little competition, and a lot of fun.</p>
+
+      <nav class="game-list" aria-label="Available games">
+        <a class="game-link" href="file:///media/fuse/crostini_2e34d4a598fd5522cf6578e3ab52d06154a3b378_termina_penguin/Projects/Personal/vercel-games/word-duel/index.html">
+          <span class="game-icon" aria-hidden="true">🔤</span>
+          <span class="game-copy">
+            <span class="game-name">Word Duel</span>
+            <span class="game-hint">Put your word skills to the test</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+
+        <a class="game-link" href="file:///media/fuse/crostini_2e34d4a598fd5522cf6578e3ab52d06154a3b378_termina_penguin/Projects/Personal/vercel-games/swipe-fact-or-cap/index.html">
+          <span class="game-icon" aria-hidden="true">👉</span>
+          <span class="game-copy">
+            <span class="game-name">Swipe: Fact or Cap</span>
+            <span class="game-hint">Can you spot what's true?</span>
+          </span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </nav>
+
+      <p class="footer">CHOOSE · PLAY · REPEAT</p>
+    </section>
+  </main>
+</body>
+</html>

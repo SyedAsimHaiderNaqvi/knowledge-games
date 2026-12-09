@@ -1,0 +1,45 @@
+:root{--bg:#f6f4ff;--card:#fff;--ink:#231a45;--mute:#6f678f;--line:#ddd6f7;--acc:#7a56f0;--accink:#fff;--g:#2fbf8f;--y:#f2b92f;--n:#9b95b5;--tile:#fff;--chip:#ece8ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14102a;--card:#201a40;--ink:#f3efff;--mute:#a9a1d3;--line:#392f6b;--acc:#9a7dff;--accink:#150f2e;--g:#2fbf8f;--y:#e0a82a;--n:#4a4470;--tile:#1a1535;--chip:#2c2459;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14102a;--card:#201a40;--ink:#f3efff;--mute:#a9a1d3;--line:#392f6b;--acc:#9a7dff;--accink:#150f2e;--g:#2fbf8f;--y:#e0a82a;--n:#4a4470;--tile:#1a1535;--chip:#2c2459;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.15;margin:0 0 10px}
+h1{font-size:2.4rem}h2{font-size:1.4rem}h3{font-size:1.05rem}
+p{margin:0 0 12px}.mute{color:var(--mute)}.c{text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+input{width:100%;font:inherit;padding:11px 13px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:4px 0 12px}
+input:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{font:700 1rem "DM Sans",sans-serif;background:var(--acc);color:var(--accink);border:0;border-radius:999px;padding:13px 24px;cursor:pointer;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.seg button{flex:1 1 40%;font:500 .95rem "DM Sans",sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px;cursor:pointer}
+.seg button.on{border-color:var(--acc);background:var(--chip);font-weight:700}
+.sc{display:flex;gap:8px;margin-bottom:10px}
+.sc div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 10px;text-align:center;font-size:.8rem;color:var(--mute)}
+.sc div.me{border-color:var(--acc)}
+.sc b{display:block;font:700 1.2rem "Space Grotesk",sans-serif;color:var(--ink)}
+.board{display:grid;gap:6px;justify-content:center;margin:12px 0}
+.row{display:flex;gap:6px;justify-content:center}
+.t{width:clamp(44px,13vw,58px);aspect-ratio:1;display:grid;place-items:center;font:700 1.6rem "Space Grotesk",sans-serif;border:2px solid var(--line);border-radius:10px;background:var(--tile);transition:background .3s,transform .3s,border-color .3s}
+.t.f{border-color:var(--acc);transform:scale(1.06)}
+.t[data-s="2"]{background:var(--g);border-color:var(--g);color:#fff}
+.t[data-s="1"]{background:var(--y);border-color:var(--y);color:#2a1d00}
+.t[data-s="0"]{background:var(--n);border-color:var(--n);color:#fff}
+.kb{display:grid;gap:6px;margin-top:8px}
+.kr{display:flex;gap:4px;justify-content:center}
+.k{flex:1;max-width:42px;height:46px;font:700 .85rem "DM Sans",sans-serif;border:0;border-radius:8px;background:var(--chip);color:var(--ink);cursor:pointer;padding:0}
+.k.w{max-width:62px;flex:1.5;font-size:.7rem}
+.k[data-s="2"]{background:var(--g);color:#fff}.k[data-s="1"]{background:var(--y);color:#2a1d00}.k[data-s="0"]{background:var(--n);color:#fff}
+.hint{background:var(--chip);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:.92rem}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+.toast.on{opacity:1}
+.emo{font-size:1.15rem;line-height:1.25;letter-spacing:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.side{background:var(--bg);border-radius:14px;padding:12px;text-align:center}
+.side b{display:block;font:700 1.5rem "Space Grotesk",sans-serif}
+.win{color:var(--g)}
+ul{padding-left:18px;margin:0}li{margin-bottom:4px}
+[hidden]{display:none!important}
